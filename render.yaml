@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: veyora-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION_MINUTES
+        value: "30"
+      - key: FLYWAY_ENABLED
+        value: "true"
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: ALLOW_DIRECT_CHECKOUT
+        value: "false"
+      - key: FRONTEND_ORIGIN
+        value: https://veyora-web.onrender.com
+      - key: RAZORPAY_ENABLED
+        value: "false"
+      - key: EMAIL_NOTIFICATIONS_ENABLED
+        value: "false"
+
+  - type: web
+    name: veyora-web
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://veyora-api.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

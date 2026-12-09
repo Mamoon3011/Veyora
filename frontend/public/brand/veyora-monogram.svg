@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="title desc">
+  <title id="title">Veyora V monogram</title>
+  <desc id="desc">A refined charcoal and champagne-gold ribbon forming the letter V.</desc>
+  <defs>
+    <linearGradient id="champagne" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ddc99b"/>
+      <stop offset=".48" stop-color="#b99a65"/>
+      <stop offset="1" stop-color="#927247"/>
+    </linearGradient>
+    <linearGradient id="charcoal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#393632"/>
+      <stop offset="1" stop-color="#171614"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 14C20 14 27 33 40 65" fill="none" stroke="url(#charcoal)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M68 14C60 14 53 33 40 65" fill="none" stroke="url(#champagne)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M25 21C30 29 35 43 40 54" fill="none" stroke="#b99a65" stroke-opacity=".62" stroke-width="2" stroke-linecap="round"/>
+  <path d="M55 21C50 29 45 43 40 54" fill="none" stroke="#2c2925" stroke-opacity=".52" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,26 @@
+target/
+.idea/
+*.iml
+.vscode/
+.env
+.env.*
+!.env.example
+application-local.yaml
+application-local.yml
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+monitoring/secrets/*
+!monitoring/secrets/.gitkeep
+playwright-report/
+test-results/
+frontend/playwright-report/
+frontend/test-results/
+# Local project backups
+*-backup-*/
