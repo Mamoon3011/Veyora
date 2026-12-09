@@ -1,82 +1,112 @@
-# Veyora – Advanced Full-Stack E-Commerce Application
+# Veyora — Advanced Full-Stack E-Commerce Application
 
-Veyora is a full-stack e-commerce web application built using **Java, Spring Boot, React, and MySQL**. It provides a modern shopping experience with product browsing, cart management, order processing, online payment integration, and an admin dashboard for store management.
+**Designed for your everyday.**
 
-The project focuses on building a practical e-commerce system with secure authentication, REST APIs, database management, and payment verification.
+Veyora is a modern full-stack e-commerce application built using **Java 21, Spring Boot, React, and MySQL**. It provides a complete shopping experience with product discovery, cart management, order processing, secure authentication, online payments, and a dedicated administration dashboard.
 
-## 🚀 Features
+The project demonstrates practical full-stack development, REST API integration, database management, application security, payment verification, automated testing, and deployment configurations.
 
-### Customer Features
+## ✨ Key Features
+
+### Customer Experience
 - User registration and login.
-- Secure authentication and role-based access.
-- Browse products and categories.
-- Search and filter products.
-- View product details and image galleries.
-- Add products to cart and manage quantities.
-- Place orders and view order history.
-- Online payment integration using Razorpay.
-- Submit product ratings and reviews.
-- Check product stock availability.
+- Secure JWT-based authentication.
+- Browse products and product categories.
+- Product search and category filtering.
+- Detailed product pages with image galleries.
+- Shopping cart and quantity management.
+- Checkout and order placement.
+- Order history and status tracking.
+- Product ratings and customer reviews.
+- Product stock availability.
 
-### Admin Features
-- Admin dashboard.
-- Manage products and categories.
-- Manage customer orders.
-- Monitor inventory and stock availability.
-- View store statistics and order information.
-- Manage store operations through a separate admin interface.
+### Admin Dashboard
+- Separate administrator interface.
+- Product and category management.
+- Inventory and stock management.
+- Order management.
+- Store statistics and dashboard information.
+- Customer and store operations management.
 
 ### Payment Integration
 - Razorpay payment gateway integration.
-- Create payment orders.
-- Verify payment signatures.
-- Track payment attempts and payment status.
-- Payment recovery support for eligible transactions.
+- Payment order creation.
+- Payment signature verification.
+- Payment attempt tracking.
+- Payment status management.
+- Recovery support for eligible payment transactions.
+
+### Additional Capabilities
+- Database versioning using Flyway.
+- Email notifications using asynchronous event handling.
+- Automated backend tests.
+- Docker and Docker Compose configurations.
+- Application monitoring with Prometheus and Grafana.
+- Production-oriented environment configuration.
+
+## 🎨 Design & Brand Identity
+
+Veyora follows a **Quiet Luxury** design direction.
+
+- Ivory-first visual palette.
+- Champagne-gold accent details.
+- Custom ribbon-inspired V monogram.
+- Clean typography and generous spacing.
+- Minimal, premium product presentation.
+- Responsive React interface.
+
+**Brand assets:**
+- Logo: `frontend/public/brand/veyora-monogram.svg`
+- Logo component: `frontend/src/components/BrandLogo.jsx`
+- Brand guidelines: `docs/BRAND_GUIDELINES.md`
+- Brand concept: `docs/brand/veyora-monogram-concept.png`
 
 ## 🛠️ Technology Stack
 
-| Area | Technologies |
+| Layer | Technologies |
 |---|---|
-| Backend | Java 21, Spring Boot |
+| Programming Language | Java 21 |
+| Backend | Spring Boot |
 | Frontend | React, JavaScript, Vite |
 | Database | MySQL |
 | ORM | Spring Data JPA, Hibernate |
 | Security | Spring Security, JWT |
-| API | REST APIs |
+| API Communication | REST APIs |
 | Database Migration | Flyway |
 | Payment Gateway | Razorpay |
 | Build Tool | Maven |
 | Testing | JUnit, Testcontainers |
-| Monitoring | Spring Boot Actuator, Prometheus, Grafana |
+| Monitoring | Actuator, Prometheus, Grafana |
 | Containerization | Docker, Docker Compose |
 
-## 🏗️ Project Architecture
+## 🏗️ Application Architecture
 
-Veyora follows a frontend-backend architecture.
-
-- **Frontend:** React provides the customer shopping interface and admin dashboard.
-- **Backend:** Spring Boot handles business logic, authentication, product management, cart operations, orders, and payments.
-- **Database:** MySQL stores users, products, categories, orders, transactions, and reviews.
-- **Communication:** The React frontend communicates with the backend through REST APIs.
+Veyora uses a frontend-backend architecture. The React application communicates with the Spring Boot backend through REST APIs.
 
 ```text
-              VEYORA E-COMMERCE
-                      |
-          +-----------+-----------+
-          |                       |
-     React Frontend          Spring Boot Backend
-          |                       |
-     Customer UI              REST APIs
-     Admin Dashboard              |
-          |              +--------+--------+
-          |              |        |        |
-          +---------- Authentication  Products
-                         Orders       Payments
-                              |
-                            MySQL
-                              |
-                          Razorpay
+                 VEYORA E-COMMERCE
+                         |
+             +-----------+-----------+
+             |                       |
+        React Frontend          Spring Boot Backend
+             |                       |
+      +------+-------+       +-------+--------+
+      |              |       |       |        |
+   Customer       Admin   Security Products  Orders
+   Interface    Dashboard    JWT      APIs     APIs
+                                  |
+                             MySQL Database
+                                  |
+                           Razorpay Integration
 ```
+
+### Main Application Components
+
+- **Frontend:** Customer shopping interface and admin dashboard.
+- **Backend:** Business logic, REST APIs, authentication, products, carts, orders, and payments.
+- **Database:** Persistent storage for users, products, categories, orders, payments, and reviews.
+- **Payment Gateway:** Razorpay integration for online payment processing.
+- **Monitoring:** Application health and metrics through Actuator, Prometheus, and Grafana.
 
 ## 📂 Project Structure
 
@@ -85,18 +115,21 @@ Veyora/
 │
 ├── src/
 │   ├── main/
-│   │   ├── java/
-│   │   │   └── com/Veyora/
+│   │   ├── java/com/Veyora/
 │   │   └── resources/
-│   │
 │   └── test/
 │
 ├── frontend/
-│   ├── src/
 │   ├── public/
+│   ├── src/
 │   └── package.json
 │
+├── docs/
+│   ├── brand/
+│   └── BRAND_GUIDELINES.md
+│
 ├── monitoring/
+│
 ├── docker-compose.yml
 ├── Dockerfile
 ├── render.yaml
@@ -105,137 +138,142 @@ Veyora/
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+## ⚙️ Getting Started
 
 ### Prerequisites
 
-Make sure you have installed:
+Install the following software:
 
-- Java 21
+- Java Development Kit (JDK) 21
 - Node.js and npm
 - MySQL
+- IntelliJ IDEA
 - Maven
 - Git
+- Docker Desktop (for containerized services and relevant tests)
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Mamoon3011/Veyora.git
-```
-
-```bash
 cd Veyora
 ```
 
 ### 2. Configure Environment Variables
 
-Create your local environment configuration using the provided `.env.example` as a reference.
+Use the provided `.env.example` file as a reference for the required configuration.
 
-Configure the required values for:
+Create your local `.env` file and configure the necessary values for:
 
 - MySQL database connection
-- JWT authentication secret
-- Razorpay test API credentials
-- Email configuration, if using email features
-- Other application settings
+- JWT authentication
+- Razorpay test credentials
+- SMTP email configuration
+- Monitoring and other application settings
 
-**Important:** Never upload your actual `.env` file, passwords, API secrets, or private credentials to GitHub.
+Use only your own credentials. Never commit `.env` or real passwords, API secrets, or tokens to GitHub.
 
 ### 3. Configure MySQL
 
-Create the database configured in your application settings.
-
-The default database used during development is:
+Create the application database:
 
 ```sql
 CREATE DATABASE veyora_advanced_db;
 ```
 
-Update your local database credentials through environment variables.
+Configure your database connection through the environment variables used by the application.
 
-Flyway manages database migrations when the application starts.
+Flyway manages database schema migrations during application startup.
 
-### 4. Run the Backend
+### 4. Start the Backend
 
-Open the project in IntelliJ IDEA and run the Spring Boot application.
+Open the project in IntelliJ IDEA.
 
-The backend runs at:
+Configure the required environment variables and run the Spring Boot application.
+
+Backend URL:
 
 ```text
 http://localhost:8080
 ```
 
-### 5. Run the Frontend
+### 5. Start the Frontend
 
 Open a separate terminal:
 
 ```bash
 cd frontend
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-The frontend runs at:
+Frontend URL:
 
 ```text
 http://localhost:5173
 ```
 
-## 💳 Razorpay Integration
+The React frontend communicates with the Spring Boot backend through REST APIs.
+
+## 💳 Razorpay Payment Flow
 
 Veyora integrates Razorpay for online payment processing.
 
-The payment flow includes:
+The general payment flow:
 
 1. Customer proceeds to checkout.
 2. Backend creates a Razorpay order.
 3. Razorpay Checkout opens on the frontend.
 4. Customer completes the payment.
 5. Backend verifies the payment signature.
-6. Payment status and order information are updated.
+6. Payment and order records are updated.
 
-Use Razorpay test credentials while developing and testing the application.
+Use Razorpay test mode while developing and testing the application. Live payments require the appropriate Razorpay account setup and credentials.
 
 ## 🧪 Testing
 
 The backend includes automated tests using JUnit and Testcontainers.
 
-Run the tests using Maven:
+Run the tests through IntelliJ IDEA's Maven panel or, if Maven is available in your terminal:
 
 ```bash
 mvn test
 ```
 
-Docker must be available for tests that use Testcontainers.
+Docker Desktop is required for tests that use Testcontainers.
 
-## 🔐 Security
+## 📊 Monitoring
 
-- Spring Security-based authentication.
-- JWT-based authorization.
-- Role-based access for customers and administrators.
-- Environment-based configuration for sensitive credentials.
-- Payment signature verification.
-- Protected application endpoints.
-
-## 📈 Monitoring
-
-The project includes monitoring support through:
+The project includes monitoring and observability configurations using:
 
 - Spring Boot Actuator
 - Prometheus
 - Grafana
 
-Docker Compose configuration is also provided for supporting services.
+Docker Compose configuration is provided for supporting application services.
+
+## 🔐 Security
+
+Security-related implementation includes:
+
+- Spring Security authentication.
+- JWT-based authorization.
+- Role-based access for customers and administrators.
+- Environment-based sensitive configuration.
+- Payment signature verification.
+- Protected backend endpoints.
+
+Never publish production credentials or private configuration files.
+
+## 🚀 Future Improvements
+
+Potential enhancements include:
+
+- Razorpay webhook integration.
+- Improved order and shipment tracking.
+- Advanced product recommendations.
+- Additional automated frontend tests.
+- Further performance and security improvements.
 
 ## 👨‍💻 Developer
 
@@ -243,14 +281,16 @@ Docker Compose configuration is also provided for supporting services.
 
 Java Full Stack Developer | Software Engineer
 
-- GitHub: [Mamoon3011](https://github.com/Mamoon3011)
-- LinkedIn: [Md Mamoon Rashid](https://www.linkedin.com/in/md-mamoon-rashid-24a5a9415)
-- Portfolio: [Personal Portfolio](https://mamoon-portfolio-psi.vercel.app/)
+- **GitHub:** [Mamoon3011](https://github.com/Mamoon3011)
+- **LinkedIn:** [Md Mamoon Rashid](https://www.linkedin.com/in/md-mamoon-rashid-24a5a9415)
+- **Portfolio:** [Personal Portfolio](https://mamoon-portfolio-psi.vercel.app/)
 
-## 📌 Project Status
+## 📌 Project Information
 
-Veyora is an actively developed full-stack e-commerce project. It demonstrates practical experience with Java, Spring Boot, React, MySQL, REST APIs, authentication, and payment gateway integration.
+Veyora is a full-stack portfolio project developed to demonstrate practical knowledge of Java, Spring Boot, React, MySQL, REST APIs, authentication, and payment gateway integration.
+
+**Built with Java, Spring Boot, React, and MySQL.**
 
 ---
 
-**
+*Veyora — Designed for your everyday.*
