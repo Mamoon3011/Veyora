@@ -85,7 +85,7 @@ Open .env and set values for your machine. At minimum, configure:
 
 ### Important: database password in Docker Compose
 
-In the supplied Compose configuration, the API connects to MySQL as the root user. Set DB_PASSWORD to the same value as MYSQL_ROOT_PASSWORD unless you intentionally change the database user configuration.
+In Docker Compose, the API connects as the MySQL root user and Compose passes `MYSQL_ROOT_PASSWORD` to the API. `DB_PASSWORD` is used when you run the backend directly from IntelliJ or another local process.
 
 The .env.example file contains placeholders. Replace them before starting the containers.
 
@@ -432,7 +432,7 @@ Do not use a local database, test payment credentials, or development secrets fo
 | Symptom | What to check |
 |---|---|
 | Backend cannot connect to MySQL | Confirm MySQL is running and DB_URL, DB_USERNAME, and DB_PASSWORD are correct. |
-| Docker API cannot authenticate to MySQL | For the default Compose setup, DB_PASSWORD must match MYSQL_ROOT_PASSWORD. |
+| Docker API cannot authenticate to MySQL | For Docker Compose, check MYSQL_ROOT_PASSWORD. For direct local runs, check DB_PASSWORD. |
 | Application rejects the JWT secret | Generate a new Base64 secret and confirm it decodes to at least 32 bytes. |
 | Port 8080 or 5173 is already in use | Stop the other local or Docker run mode, or deliberately change the port configuration. |
 | Frontend requests fail | Confirm the backend is running and the /api Vite proxy or Docker Nginx proxy is configured for the chosen mode. |
