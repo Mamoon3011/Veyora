@@ -7,7 +7,7 @@ COPY src ./src
 RUN mvn -B -DskipTests package
 
 # Run as a non-root user in a small Java runtime image.
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 RUN addgroup -S veyora && adduser -S veyora -G veyora
 COPY --from=build /workspace/target/veyora-1.1.0.jar /app/app.jar
