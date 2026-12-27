@@ -21,7 +21,7 @@ test('customer can sign in and browse the product catalogue', async ({ page }) =
   await page.getByLabel('Password').fill('Customer@123');
   await page.getByRole('button', { name: /sign in/i }).click();
 
-  await expect(page).toHaveURL(/\\/products$/);
+  await expect(page).toHaveURL((url) => url.pathname === '/products');
   await expect(page.getByRole('heading', { level: 1, name: /trending products/i })).toBeVisible();
   await expect(page.getByText('Wireless Headphones')).toBeVisible();
   await expect(page.getByRole('button', { name: /add to bag/i })).toBeVisible();
