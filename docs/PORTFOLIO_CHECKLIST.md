@@ -5,7 +5,7 @@ Use this checklist before sharing the repository with recruiters or featuring it
 - [ ] Open in IntelliJ IDEA with JDK 21 and reload Maven.
 - [ ] Use a fresh local MySQL database and configure `.env`.
 - [ ] Run `mvn clean verify` successfully (Docker is required for the Testcontainers API integration test).
-- [ ] Run `npm install`, `npm run build`, and `npm run test:e2e` in `frontend`.
+- [ ] Run `npm ci`, `npm run build`, and `npm run test:e2e` in `frontend`.
 - [ ] Start backend and frontend; verify customer and administrator journeys manually.
 - [ ] Verify Razorpay in test mode only if you have test keys.
 - [ ] Verify email notifications with a test SMTP mailbox if enabled.
