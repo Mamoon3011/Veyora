@@ -11,7 +11,7 @@ React + JavaScript application built with Vite. It connects to the Spring Boot R
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
