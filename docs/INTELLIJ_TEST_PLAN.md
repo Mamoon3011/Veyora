@@ -86,7 +86,7 @@ Open .env and set values for your machine. At minimum, configure:
 
 ### Important: application and administrator database accounts
 
-The MySQL root account is reserved for database administration. Docker Compose initializes a separate least-privilege application account using `DB_USERNAME` (defaults to `veyora_app`) and `DB_PASSWORD`, and the API connects using that account. Use the same application credentials for a direct IntelliJ run. Keep `MYSQL_ROOT_PASSWORD` separate and use it only for maintenance.
+The MySQL root account is reserved for database administration. Docker Compose initializes a separate schema-scoped application account using `DB_USERNAME` (defaults to `veyora_app`) and `DB_PASSWORD`, and the API connects using that account. Use the same application credentials for a direct IntelliJ run. Keep `MYSQL_ROOT_PASSWORD` separate and use it only for maintenance.
 
 The MySQL image creates `MYSQL_USER` / `MYSQL_PASSWORD` only when it initializes an empty data directory. If you already have the `veyora_mysql_data` volume from an earlier Veyora version, adding the new variables to `.env` does not create the account retroactively. Before starting the API against that existing volume, create or update the account once:
 
