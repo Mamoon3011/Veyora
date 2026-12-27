@@ -26,6 +26,9 @@ spring:
   flyway:
     enabled: ${FLYWAY_ENABLED:true}
 
+app:
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+
 server:
   port: ${SERVER_PORT:8080}
 
@@ -46,8 +49,8 @@ management:
 
   endpoint:
     health:
-      show-details: always
-      show-components: always
+      show-details: when-authorized
+      show-components: when-authorized
       probes:
         enabled: true
 
