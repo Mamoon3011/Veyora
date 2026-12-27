@@ -28,8 +28,22 @@ services:
         value: https://veyora-web.onrender.com
       - key: RAZORPAY_ENABLED
         value: "false"
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
       - key: EMAIL_NOTIFICATIONS_ENABLED
         value: "false"
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        value: no-reply@veyora.local
 
   - type: web
     name: veyora-web
