@@ -4,6 +4,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Keep the Maven builder on Java 21 until a deliberate JDK migration is tested.
+    ignore:
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "maven"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: "npm"
@@ -16,12 +22,22 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Veyora currently targets Java 21. Keep runtime major versions stable.
+    ignore:
+      - dependency-name: "maven"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: "docker"
     directory: "/frontend"
     schedule:
       interval: "weekly"
+    # Keep the Node runtime on the supported Node 22 line until upgraded deliberately.
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: "github-actions"
