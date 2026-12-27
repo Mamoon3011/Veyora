@@ -1,0 +1,18 @@
+# Local dependencies, caches, and generated output
+node_modules
+dist
+playwright-report
+test-results
+coverage
+*.log
+
+# Local environment files; keep only the documented template
+.env
+.env.*
+!.env.example
+
+# Git metadata and editor files
+.git
+.idea
+.vscode
+*.iml
