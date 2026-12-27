@@ -30,7 +30,7 @@ services:
       SERVER_PORT: 8080
       DB_URL: jdbc:mysql://mysql:3306/veyora_advanced_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       DB_USERNAME: root
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-60}
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
@@ -48,7 +48,7 @@ services:
     ports:
       - "8080:8080"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/actuator/health"]
       interval: 20s
       timeout: 5s
       retries: 10
