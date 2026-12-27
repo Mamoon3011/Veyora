@@ -1,6 +1,6 @@
 # Veyora portfolio checklist
 
-Before making the repository public:
+Use this checklist before sharing the repository with recruiters or featuring it on a portfolio:
 
 - [ ] Open in IntelliJ IDEA with JDK 21 and reload Maven.
 - [ ] Use a fresh local MySQL database and configure `.env`.
