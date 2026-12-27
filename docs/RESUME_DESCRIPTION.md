@@ -9,6 +9,6 @@
 - Added Razorpay test-mode payment order creation and server-side payment signature/capture verification, plus admin refund-review endpoints.
 - Implemented post-commit order/status email notifications using Spring Mail and configurable SMTP settings.
 - Managed database evolution through Flyway migrations and added health/metrics endpoints for Prometheus/Grafana monitoring.
-- Added JUnit/Mockito, Testcontainers MySQL integration tests, Playwright browser tests, Docker Compose and GitHub Actions CI configuration.
+- Added JUnit backend tests, Testcontainers-based MySQL integration coverage, Playwright browser tests, Docker Compose and GitHub Actions CI.
 
 **Use this entry after verifying the Maven build and frontend tests locally.** Describe Razorpay and email as test/configurable integrations unless you have exercised them with your own test gateway and SMTP credentials. Describe cloud deployment only after an actual deployment.
