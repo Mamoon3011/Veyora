@@ -1,5 +1,5 @@
 # Build the Spring Boot application with Java 21.
-FROM maven:3.9.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-26 AS build
 WORKDIR /workspace
 COPY pom.xml .
 RUN mvn -B -q -DskipTests dependency:go-offline
