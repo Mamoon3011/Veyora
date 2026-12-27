@@ -22,11 +22,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    # Veyora currently targets Java 21. Keep runtime major versions stable.
+    # Keep the Maven builder fixed until its Java 21 tag is deliberately updated.
+    # Allow Java runtime patch updates, but block Java major-version changes.
     ignore:
       - dependency-name: "maven"
-        update-types: ["version-update:semver-minor", "version-update:semver-major"]
       - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: "docker"
