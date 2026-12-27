@@ -13,7 +13,20 @@
 - Email listener text blocks are valid Java 21 syntax by inspection.
 - No local `.env`, actual credentials, JWT tokens, or Razorpay/SMTP secrets are included.
 
-## Automated tests included but not executed here
+
+## Latest repository CI verification — 27 December 2026
+
+The GitHub Actions workflow completed successfully for commit [ff62d588](https://github.com/Mamoon3011/Veyora/commit/ff62d588b4f61c8195d0cd5751b27d84d38de70c):
+
+- Backend: Maven `clean verify` completed with **BUILD SUCCESS**. The CI log reports 12 tests, 0 failures, 0 errors, and 0 skipped, including the MySQL Testcontainers API integration test.
+- Frontend: production build passed.
+- Playwright: both Chromium end-to-end tests passed.
+
+[View GitHub Actions run #9](https://github.com/Mamoon3011/Veyora/actions/runs/52070165247).
+
+The packaging-environment limitations below describe the original packaging checks only; the GitHub Actions run above subsequently executed the automated test suite successfully.
+
+## Automated tests included
 
 - JUnit/Mockito service tests for registration, cart rules, checkout, stock changes, and order status transitions.
 - Testcontainers MySQL 8.4 API integration journey (skipped automatically when Docker is unavailable).
