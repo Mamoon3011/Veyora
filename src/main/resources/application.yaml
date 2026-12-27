@@ -1,4 +1,3 @@
-
 spring:
   config:
     import: optional:file:.env[.properties]
@@ -36,8 +35,8 @@ jwt:
 
 razorpay:
   enabled: ${RAZORPAY_ENABLED:false}
-  key-id:  ${RAZORPAY_KEY_ID}
-  key-secret: ${RAZORPAY_KEY_SECRET}
+  key-id: ${RAZORPAY_KEY_ID:}
+  key-secret: ${RAZORPAY_KEY_SECRET:}
 
 management:
   endpoints:
