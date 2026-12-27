@@ -255,7 +255,7 @@ Open the new .env file and configure the values for your environment.
 | Variable | Purpose |
 |---|---|
 | MYSQL_ROOT_PASSWORD | MySQL administrator password used only for maintenance |
-| DB_USERNAME | Least-privilege application database username (defaults to `veyora_app`) |
+| DB_USERNAME | Database username scoped to the Veyora schema (defaults to `veyora_app`) |
 | DB_PASSWORD | Password for the application database user |
 | MYSQL_HOST_PORT | Host port exposed for MySQL; defaults to 3306 |
 | JWT_SECRET | Base64-encoded secret used to sign and verify JWTs |
