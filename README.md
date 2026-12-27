@@ -269,7 +269,7 @@ Open the new .env file and configure the values for your environment.
 | FRONTEND_ORIGIN | Frontend origin allowed by the backend |
 | GRAFANA_ADMIN_USER / GRAFANA_ADMIN_PASSWORD | Local Grafana administrator credentials |
 
-For the default Docker Compose configuration, the API connects to MySQL as root. Set **DB_PASSWORD to the same value as MYSQL_ROOT_PASSWORD** unless you deliberately change the database user configuration.
+For Docker Compose, the API uses the MySQL root account and Compose passes `MYSQL_ROOT_PASSWORD` to the API as its database password. `DB_PASSWORD` is used when running the backend directly from IntelliJ or another local process.
 
 Generate a Base64 JWT secret in PowerShell:
 
@@ -346,7 +346,7 @@ Open a second terminal:
 
 ~~~bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ~~~
 
@@ -468,7 +468,7 @@ The backend test suite includes JUnit-based tests and a MySQL integration test u
 From the frontend directory:
 
 ~~~bash
-npm install
+npm ci
 npm run build
 ~~~
 
