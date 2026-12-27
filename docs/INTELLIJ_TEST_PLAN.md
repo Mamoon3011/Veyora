@@ -95,7 +95,7 @@ docker compose stop api web
 docker compose exec mysql mysql -uroot -p
 ~~~
 
-At the MySQL prompt, replace the example password with the exact value of `DB_PASSWORD` from your local `.env` file:
+At the MySQL prompt, replace the example password with the exact value of `DB_PASSWORD` from your local `.env` file. If you changed `DB_USERNAME` from its default `veyora_app`, replace the username in all SQL statements as well:
 
 ~~~sql
 CREATE USER IF NOT EXISTS 'veyora_app'@'%' IDENTIFIED BY 'replace_with_your_DB_PASSWORD';
