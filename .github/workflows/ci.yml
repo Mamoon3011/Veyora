@@ -7,6 +7,17 @@ on:
     branches: ["main"]
 
 jobs:
+  configuration:
+    name: Deployment configuration validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Validate Docker Compose configuration
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+
   backend:
     name: Backend tests (Java 21 + MySQL Testcontainers)
     runs-on: ubuntu-latest
