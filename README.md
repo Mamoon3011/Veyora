@@ -254,8 +254,9 @@ Open the new .env file and configure the values for your environment.
 
 | Variable | Purpose |
 |---|---|
-| MYSQL_ROOT_PASSWORD | Root password for the MySQL Compose container |
-| DB_PASSWORD | Password used by the Spring Boot API to connect to MySQL |
+| MYSQL_ROOT_PASSWORD | MySQL administrator password used only for maintenance |
+| DB_USERNAME | Least-privilege application database username (defaults to `veyora_app`) |
+| DB_PASSWORD | Password for the application database user |
 | MYSQL_HOST_PORT | Host port exposed for MySQL; defaults to 3306 |
 | JWT_SECRET | Base64-encoded secret used to sign and verify JWTs |
 | JWT_EXPIRATION_MINUTES | JWT lifetime in minutes |
@@ -269,7 +270,7 @@ Open the new .env file and configure the values for your environment.
 | FRONTEND_ORIGIN | Frontend origin allowed by the backend |
 | GRAFANA_ADMIN_USER / GRAFANA_ADMIN_PASSWORD | Local Grafana administrator credentials |
 
-For Docker Compose, the API uses the MySQL root account and Compose passes `MYSQL_ROOT_PASSWORD` to the API as its database password. `DB_PASSWORD` is used when running the backend directly from IntelliJ or another local process.
+For Docker Compose, MySQL initializes the `DB_USERNAME` / `DB_PASSWORD` application account on a new data volume, and the API connects using that account. `MYSQL_ROOT_PASSWORD` is reserved for database administration. For an existing `veyora_mysql_data` volume created before this application account was added, create or update the account once using the SQL in the Developer Setup Guide; MySQL does not re-run first-time user initialization on an existing volume. For local IntelliJ runs, create the same application account in your local MySQL instance and use `DB_USERNAME` / `DB_PASSWORD`.
 
 Generate a Base64 JWT secret in PowerShell:
 
@@ -545,7 +546,7 @@ Never commit environment-specific secrets or production credentials to this repo
 | Issue | Checks |
 |---|---|
 | Backend cannot connect to MySQL | Confirm MySQL is running, DB_URL is correct, and DB_USERNAME / DB_PASSWORD match the database account. |
-| Docker API container cannot authenticate to MySQL | For the default Compose configuration, make MYSQL_ROOT_PASSWORD and DB_PASSWORD match. |
+| Docker API container cannot authenticate to MySQL | Confirm the `DB_USERNAME` / `DB_PASSWORD` application account exists. On an older persistent MySQL volume, apply the one-time account setup SQL in the Developer Setup Guide. |
 | Application reports an invalid JWT secret | Generate a new Base64 secret with the PowerShell script and confirm it decodes to at least 32 bytes. |
 | Frontend cannot reach the API | Confirm the backend is running on port 8080 and the Vite proxy or VITE_API_BASE_URL is configured for the selected run mode. |
 | Razorpay endpoint is unavailable | Set RAZORPAY_ENABLED=true, supply valid Razorpay test credentials, and restart the backend. |
