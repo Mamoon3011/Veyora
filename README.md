@@ -27,6 +27,7 @@ The platform combines a customer shopping experience with a role-restricted admi
 - [Repository Structure](#repository-structure)
 - [Prerequisites](#prerequisites)
 - [Getting Started](#getting-started)
+- [Developer Setup & Verification Guide](docs/INTELLIJ_TEST_PLAN.md)
 - [Application URLs](#application-urls)
 - [Authentication and Authorization](#authentication-and-authorization)
 - [Payment Workflow](#payment-workflow)
@@ -357,6 +358,8 @@ To create a production frontend bundle:
 npm run build
 ~~~
 
+For detailed Windows PowerShell setup instructions, first-run account setup, API walkthroughs, optional integrations, and troubleshooting, follow the [Developer Setup & Verification Guide](docs/INTELLIJ_TEST_PLAN.md).
+
 ## Application URLs
 
 When using the supplied Docker Compose defaults:
@@ -554,7 +557,7 @@ Never commit environment-specific secrets or production credentials to this repo
 
 - [Advanced Features](docs/ADVANCED_FEATURES.md) — payment, deployment, email, testing, migrations, and monitoring notes.
 - [Project Structure](docs/PROJECT_STRUCTURE.md) — source layout and package responsibilities.
-- [IntelliJ Test Plan](docs/INTELLIJ_TEST_PLAN.md) — detailed setup and manual verification steps.
+- [Developer Setup & Verification Guide](docs/INTELLIJ_TEST_PLAN.md) — step-by-step Docker and local IntelliJ/Vite setup, account roles, API verification, testing, and deployment preparation.
 - [Verification Status](docs/VERIFICATION_STATUS.md) — checks performed and limitations of the packaging verification.
 - [Brand Guidelines](docs/BRAND_GUIDELINES.md) — visual identity and design direction.
 - [Postman Collection](postman/Veyora.postman_collection.json) — API requests for local testing.
