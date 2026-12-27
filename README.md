@@ -570,7 +570,6 @@ Java Full Stack Developer
 
 - GitHub: [Mamoon3011](https://github.com/Mamoon3011)
 - LinkedIn: [Md Mamoon Rashid](https://www.linkedin.com/in/md-mamoon-rashid-24a5a9415)
-- Portfolio: [mamoon-portfolio](https://mamoon-portfolio-psi.vercel.app/)
 - Portfolio: [Personal Portfolio](https://mamoon-portfolio-psi.vercel.app/)
 
 ---
