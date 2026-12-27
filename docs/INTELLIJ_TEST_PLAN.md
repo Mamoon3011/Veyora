@@ -77,15 +77,38 @@ Copy-Item .env.example .env
 Open .env and set values for your machine. At minimum, configure:
 
 - MYSQL_ROOT_PASSWORD
+- DB_USERNAME
 - DB_PASSWORD
 - JWT_SECRET
 - Optional Razorpay test credentials
 - Optional SMTP credentials
 - A strong Grafana password if you plan to run monitoring
 
-### Important: database password in Docker Compose
+### Important: application and administrator database accounts
 
-In Docker Compose, the API connects as the MySQL root user and Compose passes `MYSQL_ROOT_PASSWORD` to the API. `DB_PASSWORD` is used when you run the backend directly from IntelliJ or another local process.
+The MySQL root account is reserved for database administration. Docker Compose initializes a separate least-privilege application account using `DB_USERNAME` (defaults to `veyora_app`) and `DB_PASSWORD`, and the API connects using that account. Use the same application credentials for a direct IntelliJ run. Keep `MYSQL_ROOT_PASSWORD` separate and use it only for maintenance.
+
+The MySQL image creates `MYSQL_USER` / `MYSQL_PASSWORD` only when it initializes an empty data directory. If you already have the `veyora_mysql_data` volume from an earlier Veyora version, adding the new variables to `.env` does not create the account retroactively. Before starting the API against that existing volume, create or update the account once:
+
+~~~powershell
+docker compose stop api web
+docker compose exec mysql mysql -uroot -p
+~~~
+
+At the MySQL prompt, replace the example password with the exact value of `DB_PASSWORD` from your local `.env` file:
+
+~~~sql
+CREATE USER IF NOT EXISTS 'veyora_app'@'%' IDENTIFIED BY 'replace_with_your_DB_PASSWORD';
+ALTER USER 'veyora_app'@'%' IDENTIFIED BY 'replace_with_your_DB_PASSWORD';
+GRANT ALL PRIVILEGES ON veyora_advanced_db.* TO 'veyora_app'@'%';
+FLUSH PRIVILEGES;
+~~~
+
+Then exit MySQL and start the application services:
+
+~~~powershell
+docker compose up -d api web
+~~~
 
 The .env.example file contains placeholders. Replace them before starting the containers.
 
@@ -182,7 +205,16 @@ The default datasource URL in application.yaml points to a local database named 
 CREATE DATABASE veyora_advanced_db;
 ~~~
 
-Make sure DB_URL, DB_USERNAME, and DB_PASSWORD in .env match your local MySQL instance. The Spring Boot configuration imports the root .env file when it is present.
+Create a dedicated local application account (do not use root for the running application). Connect to MySQL as an administrator and run the following SQL, substituting the same password configured as DB_PASSWORD in `.env`:
+
+~~~sql
+CREATE DATABASE IF NOT EXISTS veyora_advanced_db;
+CREATE USER IF NOT EXISTS 'veyora_app'@'localhost' IDENTIFIED BY 'replace_with_your_DB_PASSWORD';
+GRANT ALL PRIVILEGES ON veyora_advanced_db.* TO 'veyora_app'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+Set `DB_USERNAME=veyora_app` and `DB_PASSWORD` in `.env` to match this account. The Spring Boot configuration imports the root `.env` file when it is present.
 
 Use a fresh database for the first run. If you have an older database from an earlier version of the project, back it up and review its Flyway history before reusing it. Do not point a new migration setup at an unrelated or unreviewed schema.
 
@@ -432,7 +464,7 @@ Do not use a local database, test payment credentials, or development secrets fo
 | Symptom | What to check |
 |---|---|
 | Backend cannot connect to MySQL | Confirm MySQL is running and DB_URL, DB_USERNAME, and DB_PASSWORD are correct. |
-| Docker API cannot authenticate to MySQL | For Docker Compose, check MYSQL_ROOT_PASSWORD. For direct local runs, check DB_PASSWORD. |
+| Docker API cannot authenticate to MySQL | Confirm `DB_USERNAME` / `DB_PASSWORD` match the application account. For an older named volume, run the one-time account setup SQL in section 4. |
 | Application rejects the JWT secret | Generate a new Base64 secret and confirm it decodes to at least 32 bytes. |
 | Port 8080 or 5173 is already in use | Stop the other local or Docker run mode, or deliberately change the port configuration. |
 | Frontend requests fail | Confirm the backend is running and the /api Vite proxy or Docker Nginx proxy is configured for the chosen mode. |
